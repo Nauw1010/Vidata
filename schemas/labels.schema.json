@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vidata.local/schemas/labels.schema.json",
+  "title": "Video Labels",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_uid",
+    "caption",
+    "scene",
+    "location_type",
+    "time_of_day",
+    "weather",
+    "primary_subjects",
+    "secondary_objects",
+    "actions",
+    "camera_motion",
+    "shot_type",
+    "style",
+    "text_in_video",
+    "sensitive_content",
+    "confidence",
+    "model_info"
+  ],
+  "properties": {
+    "video_uid": { "type": "string", "minLength": 1 },
+    "caption": { "type": "string", "minLength": 1 },
+    "scene": {
+      "type": "string",
+      "enum": ["street", "nature", "office", "kitchen", "bedroom", "beach", "cityscape", "sports", "transport", "unknown"]
+    },
+    "location_type": { "type": "string", "enum": ["indoor", "outdoor", "unknown"] },
+    "time_of_day": { "type": "string", "enum": ["day", "night", "sunset", "unknown"] },
+    "weather": { "type": "string", "enum": ["sunny", "rainy", "snowy", "foggy", "cloudy", "indoor", "unknown"] },
+    "primary_subjects": { "type": "array", "items": { "type": "string" } },
+    "secondary_objects": { "type": "array", "items": { "type": "string" } },
+    "actions": { "type": "array", "items": { "type": "string" } },
+    "camera_motion": { "type": "string", "enum": ["static", "pan", "tilt", "zoom", "dolly", "handheld", "drone", "unknown"] },
+    "shot_type": { "type": "string", "enum": ["close_up", "medium", "wide", "aerial", "unknown"] },
+    "style": { "type": "string", "enum": ["realistic", "cinematic", "animation", "timelapse", "slow_motion", "unknown"] },
+    "text_in_video": { "type": "string" },
+    "sensitive_content": { "type": "string", "enum": ["none", "violence", "adult", "medical", "weapon", "hate", "unknown"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "model_info": {
+      "type": "object",
+      "required": ["provider", "model", "timestamp"],
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "prompt_version": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  }
+}

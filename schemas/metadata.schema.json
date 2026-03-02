@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vidata.local/schemas/metadata.schema.json",
+  "title": "Video Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "video_uid",
+    "source",
+    "source_url",
+    "license_status",
+    "downloaded_at",
+    "request_params",
+    "status"
+  ],
+  "properties": {
+    "video_uid": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "enum": ["pexels", "pixabay", "mixkit", "videvo"] },
+    "source_video_id": { "type": ["string", "null"] },
+    "source_url": { "type": "string", "format": "uri" },
+    "author": { "type": ["string", "null"] },
+    "source_tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "license_type": { "type": ["string", "null"] },
+    "license_text": { "type": ["string", "null"] },
+    "license_url": { "type": ["string", "null"], "format": "uri" },
+    "license_status": { "type": "string", "enum": ["approved", "rejected", "unknown"] },
+    "downloaded_at": { "type": "string", "format": "date-time" },
+    "request_params": { "type": "object" },
+    "raw_path": { "type": ["string", "null"] },
+    "processed_path": { "type": ["string", "null"] },
+    "duration_raw_sec": { "type": ["number", "null"], "minimum": 0 },
+    "duration_processed_sec": { "type": ["number", "null"], "minimum": 0 },
+    "width": { "type": ["integer", "null"], "minimum": 1 },
+    "height": { "type": ["integer", "null"], "minimum": 1 },
+    "fps": { "type": ["number", "null"], "minimum": 1 },
+    "video_codec": { "type": ["string", "null"] },
+    "audio_codec": { "type": ["string", "null"] },
+    "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "phash": { "type": ["string", "null"] },
+    "is_duplicate": { "type": "boolean", "default": false },
+    "duplicate_of": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": ["discovered", "downloaded", "normalized", "tagged", "skipped", "error"]
+    },
+    "skip_reason": { "type": ["string", "null"] },
+    "error_message": { "type": ["string", "null"] }
+  }
+}
